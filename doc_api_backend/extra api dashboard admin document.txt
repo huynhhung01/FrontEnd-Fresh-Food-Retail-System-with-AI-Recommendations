@@ -1,0 +1,189 @@
+GET /payments/dashboard/summary (dashboard summary metrics)
+
+Parameters 
+ branchIds (string)(query) : 1,30001,60001 (Comma separated branch IDs)
+ endDate (string)(date-time)(query) : 2026-5-27
+ startDate (string)(date-time)(query) : 2026-4-1
+
+	
+Response body
+{
+  "data": {
+    "totalRevenue": 655000,
+    "totalOrders": 17,
+    "collected": 87000,
+    "grossProfit": 163750,
+    "newCustomers": 8
+     previousPeriod": {
+      "startDate": "2026-02-02T17:00:00.000Z",
+      "endDate": "2026-03-31T16:59:59.999Z"
+    },
+    "growthPercent": {
+      "totalRevenue": 100,
+      "totalOrders": 100,
+      "collected": 100,
+      "grossProfit": 100,
+      "newCustomers": 100
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+----------------------------------------------------------------------
+
+GET /payments/dashboard/revenue  (revenue time series for dashboard) (dùng cho biểu đồ hình đường)
+
+Parameters 
+ branchIds (string)(query) : 1,30001,60001 (Comma separated branch IDs)
+ endDate (string)(date-time)(query) : 2026-5-27
+ startDate (string)(date-time)(query) : 2026-4-1
+
+ 	
+Response body
+Download
+{
+  "data": [
+    {
+      "date": "2026-04-11T17:00:00.000Z",
+      "revenue": 300000
+    },
+    {
+      "date": "2026-04-12T17:00:00.000Z",
+      "revenue": 60000
+    },
+    {
+      "date": "2026-04-20T17:00:00.000Z",
+      "revenue": 115000
+    },
+    {
+      "date": "2026-05-07T17:00:00.000Z",
+      "revenue": 60000
+    },
+    {
+      "date": "2026-05-08T17:00:00.000Z",
+      "revenue": 120000
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+-----------------------------------------
+
+GET /payments/dashboard/top-branches (top performing branches by revenue)
+
+Parameters 
+ branchIds (string)(query) : 1,30001,60001 (Comma separated branch IDs)
+ limit (number) (query) : 5
+ endDate (string)(date-time)(query) : 2026-5-27
+ startDate (string)(date-time)(query) : 2026-4-1
+
+
+Response body
+{
+  "data": [
+    {
+      "branchId": 1,
+      "branchName": "Chi nhánh Quận 1",
+      "revenue": 475000
+    },
+    {
+      "branchId": 60001,
+      "branchName": "Chi Nhánh Ngũ Hành Sơn",
+      "revenue": 180000
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+-----------------------------------------------------------------
+
+GET /payments/dashboard/best-products (best selling products)
+
+Parameters 
+ branchIds (string)(query) : 1,30001,60001 (Comma separated branch IDs)
+ limit (number)(query) : 20
+ endDate (string)(date-time)(query) : 2026-5-27
+ startDate (string)(date-time)(query) : 2026-4-1
+
+	
+Response body
+{
+  "data": [
+    {
+      "productId": 150001,
+      "productName": "Rau xà lách sạch",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776735993354_2xcyoj_xalach.jpg",
+      "quantity": 11,
+      "revenue": 55000
+    },
+    {
+      "productId": 60001,
+      "productName": "Sửa tươi",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775980738726_gxp3c8_milk1.jpg",
+      "quantity": 10,
+      "revenue": 600000
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+----------------------------------------------------------------
+
+GET /payments/dashboard/sales-structure (sales structure breakdown by category or branch) (dùng cho biểu đồ hình tròn)
+
+Parameters 
+ branchIds (string)(query) : 1,30001,60001 (Comma separated branch IDs)
+ limit : 20
+ endDate (string)(date-time)(query) : 2026-5-27
+ startDate (string)(date-time)(query) : 2026-4-1
+ type (string)(query) : 'category' or 'branch'
+
+
+
+	
+Response body với type là 'branch'
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Chi nhánh Quận 1",
+      "value": 475000,
+      "percentage": 72.5
+    },
+    {
+      "id": 60001,
+      "name": "Chi Nhánh Ngũ Hành Sơn",
+      "value": 180000,
+      "percentage": 27.5
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+	
+Response body với type là 'category'
+{
+  "data": [
+    {
+      "id": 2,
+      "name": "Sữa tươi",
+      "value": 600000,
+      "percentage": 91.6
+    },
+    {
+      "id": 30001,
+      "name": "Rau",
+      "value": 55000,
+      "percentage": 8.4
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+}

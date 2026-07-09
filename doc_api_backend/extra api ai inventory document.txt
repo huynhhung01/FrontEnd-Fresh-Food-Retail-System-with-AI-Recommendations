@@ -1,0 +1,722 @@
+POST /inventorys/ai/forecast/product-demand
+ (forecast product demand for a branch)
+ request body:
+Schema
+{
+  "product_id": 180004,
+  "branch_id": 1,
+  "days_ahead": 7,
+  "model_type": "xgboost"
+}
+
+	
+Response body
+
+{
+  "product_id": 180004,
+  "branch_id": 1,
+  "model_type": "xgboost",
+  "forecasts": [
+    {
+      "forecast_date": "2026-06-03T00:00:00",
+      "forecast_quantity": 24.42745018005371,
+      "confidence_lower": 19.54196014404297,
+      "confidence_upper": 29.31294021606445
+    },
+    {
+      "forecast_date": "2026-06-04T00:00:00",
+      "forecast_quantity": 28.35400390625,
+      "confidence_lower": 22.683203125000002,
+      "confidence_upper": 34.0248046875
+    },
+    {
+      "forecast_date": "2026-06-05T00:00:00",
+      "forecast_quantity": 34.09228515625,
+      "confidence_lower": 27.273828125,
+      "confidence_upper": 40.9107421875
+    },
+    {
+      "forecast_date": "2026-06-06T00:00:00",
+      "forecast_quantity": 152.54901123046875,
+      "confidence_lower": 122.03920898437501,
+      "confidence_upper": 183.0588134765625
+    },
+    {
+      "forecast_date": "2026-06-07T00:00:00",
+      "forecast_quantity": 105.55618286132812,
+      "confidence_lower": 84.4449462890625,
+      "confidence_upper": 126.66741943359375
+    },
+    {
+      "forecast_date": "2026-06-08T00:00:00",
+      "forecast_quantity": 21.42083168029785,
+      "confidence_lower": 17.13666534423828,
+      "confidence_upper": 25.704998016357422
+    },
+    {
+      "forecast_date": "2026-06-09T00:00:00",
+      "forecast_quantity": 37.03404998779297,
+      "confidence_lower": 29.627239990234376,
+      "confidence_upper": 44.44085998535156
+    }
+  ],
+  "created_at": "2026-05-16T08:17:24.724732"
+}
+
+
+
+------------------------------------------------------
+GET /inventorys/ai/forecast/top-selling (Get top selling products for a branch)
+branch_id (required)(interger)(query) : branch Id
+days (interger)(query) : number of days to analyze
+limit (interger)(query) : top N products
+
+	
+Response body
+{
+  "success": true,
+  "branch_id": 1,
+  "period_days": 7,
+  "top_products": [
+    {
+      "product_id": 180004,
+      "total_quantity": 339,
+      "order_count": 131
+    },
+    {
+      "product_id": 270002,
+      "total_quantity": 239,
+      "order_count": 100
+    },
+    {
+      "product_id": 270001,
+      "total_quantity": 225,
+      "order_count": 105
+    },
+    {
+      "product_id": 240002,
+      "total_quantity": 83,
+      "order_count": 57
+    },
+    {
+      "product_id": 180003,
+      "total_quantity": 82,
+      "order_count": 53
+    }
+  ]
+}
+
+
+-------------------------------------
+GET /inventorys/ai/forecast/slow-moving (Detect slow-moving products across all branches)
+min_days_inventory (number)(query) : Minimum days of inventory to flag
+
+Response body: 
+{
+  "success": true,
+  "slow_moving_products": [
+    {
+      "product_id": 210005,
+      "product_name": "Tôm thẻ nguyên con",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.14,
+      "average_sales_velocity": 0.41,
+      "days_of_inventory": 490,
+      "current_stock": 70,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.95
+    },
+    {
+      "product_id": 210008,
+      "product_name": "Cánh gà",
+      "branch_id": 1,
+      "current_sales_velocity": 0.14,
+      "average_sales_velocity": 0.42,
+      "days_of_inventory": 476,
+      "current_stock": 68,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.95
+    },
+    {
+      "product_id": 210009,
+      "product_name": "Đùi tỏi gà nhập khẩu Mỹ 500g",
+      "branch_id": 1,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.45,
+      "days_of_inventory": 294,
+      "current_stock": 84,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.95
+    },
+    {
+      "product_id": 180003,
+      "product_name": "Dầu ăn thượng hạng Neptune Light chai",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.86,
+      "average_sales_velocity": 2.01,
+      "days_of_inventory": 233.3,
+      "current_stock": 200,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.95
+    },
+    {
+      "product_id": 150001,
+      "product_name": "Rau xà lách sạch",
+      "branch_id": 1,
+      "current_sales_velocity": 0.43,
+      "average_sales_velocity": 0.54,
+      "days_of_inventory": 224,
+      "current_stock": 96,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.95
+    },
+    {
+      "product_id": 210005,
+      "product_name": "Tôm thẻ nguyên con",
+      "branch_id": 1,
+      "current_sales_velocity": 0.43,
+      "average_sales_velocity": 0.42,
+      "days_of_inventory": 172.7,
+      "current_stock": 74,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210007,
+      "product_name": "Ức gà phi lê có da 500g (1-3 miếng)",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.23,
+      "days_of_inventory": 147,
+      "current_stock": 42,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 150001,
+      "product_name": "Rau xà lách sạch",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.24,
+      "days_of_inventory": 147,
+      "current_stock": 42,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210007,
+      "product_name": "Ức gà phi lê có da 500g (1-3 miếng)",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.22,
+      "days_of_inventory": 140,
+      "current_stock": 40,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210001,
+      "product_name": "Trứng gà ta hộp 6 quả từ 180g-210g",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.57,
+      "average_sales_velocity": 0.47,
+      "days_of_inventory": 140,
+      "current_stock": 80,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210003,
+      "product_name": "Đùi bò 150g",
+      "branch_id": 1,
+      "current_sales_velocity": 0.57,
+      "average_sales_velocity": 0.59,
+      "days_of_inventory": 136.5,
+      "current_stock": 78,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 240001,
+      "product_name": "Cà chua bi 300g",
+      "branch_id": 1,
+      "current_sales_velocity": 0.57,
+      "average_sales_velocity": 0.42,
+      "days_of_inventory": 133,
+      "current_stock": 76,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210005,
+      "product_name": "Tôm thẻ nguyên con",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.24,
+      "days_of_inventory": 133,
+      "current_stock": 38,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210008,
+      "product_name": "Cánh gà",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.21,
+      "days_of_inventory": 133,
+      "current_stock": 38,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210006,
+      "product_name": "Râu mực nhập khẩu",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.22,
+      "days_of_inventory": 126,
+      "current_stock": 36,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210003,
+      "product_name": "Đùi bò 150g",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.21,
+      "days_of_inventory": 126,
+      "current_stock": 36,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210002,
+      "product_name": "Thịt đùi heo C.P khay 300g",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.14,
+      "average_sales_velocity": 0.12,
+      "days_of_inventory": 126,
+      "current_stock": 18,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210007,
+      "product_name": "Ức gà phi lê có da 500g (1-3 miếng)",
+      "branch_id": 1,
+      "current_sales_velocity": 0.57,
+      "average_sales_velocity": 0.39,
+      "days_of_inventory": 119,
+      "current_stock": 68,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210004,
+      "product_name": "Cá hồi Coho cắt khúc nhập khẩu Chi Lê 200g (chỉ giao khúc giữa)",
+      "branch_id": 1,
+      "current_sales_velocity": 0.57,
+      "average_sales_velocity": 0.39,
+      "days_of_inventory": 115.5,
+      "current_stock": 66,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210003,
+      "product_name": "Đùi bò 150g",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.18,
+      "days_of_inventory": 112,
+      "current_stock": 32,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 240001,
+      "product_name": "Cà chua bi 300g",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.14,
+      "average_sales_velocity": 0.1,
+      "days_of_inventory": 112,
+      "current_stock": 16,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.85
+    },
+    {
+      "product_id": 210006,
+      "product_name": "Râu mực nhập khẩu",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.29,
+      "average_sales_velocity": 0.12,
+      "days_of_inventory": 77,
+      "current_stock": 22,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.75
+    },
+    {
+      "product_id": 150001,
+      "product_name": "Rau xà lách sạch",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.86,
+      "average_sales_velocity": 0.34,
+      "days_of_inventory": 72.3,
+      "current_stock": 62,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.75
+    },
+    {
+      "product_id": 210002,
+      "product_name": "Thịt đùi heo C.P khay 300g",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.86,
+      "average_sales_velocity": 0.32,
+      "days_of_inventory": 67.7,
+      "current_stock": 58,
+      "recommendation": "Excess inventory. Consider reducing price or limiting reorders",
+      "confidence_score": 0.75
+    },
+    {
+      "product_id": 240001,
+      "product_name": "Cà chua bi 300g",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.57,
+      "average_sales_velocity": 0.22,
+      "days_of_inventory": 66.5,
+      "current_stock": 38,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.75
+    },
+    {
+      "product_id": 210004,
+      "product_name": "Cá hồi Coho cắt khúc nhập khẩu Chi Lê 200g (chỉ giao khúc giữa)",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.43,
+      "average_sales_velocity": 0.18,
+      "days_of_inventory": 65.3,
+      "current_stock": 28,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.75
+    },
+    {
+      "product_id": 210004,
+      "product_name": "Cá hồi Coho cắt khúc nhập khẩu Chi Lê 200g (chỉ giao khúc giữa)",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.71,
+      "average_sales_velocity": 0.23,
+      "days_of_inventory": 58.8,
+      "current_stock": 42,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.65
+    },
+    {
+      "product_id": 210008,
+      "product_name": "Cánh gà",
+      "branch_id": 30001,
+      "current_sales_velocity": 0.71,
+      "average_sales_velocity": 0.23,
+      "days_of_inventory": 39.2,
+      "current_stock": 28,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.65
+    },
+    {
+      "product_id": 210009,
+      "product_name": "Đùi tỏi gà nhập khẩu Mỹ 500g",
+      "branch_id": 60001,
+      "current_sales_velocity": 0.71,
+      "average_sales_velocity": 0.2,
+      "days_of_inventory": 25.2,
+      "current_stock": 18,
+      "recommendation": "Monitor sales closely and adjust inventory levels",
+      "confidence_score": 0.65
+    }
+  ],
+  "total_count": 29,
+  "analysis_date": "2026-05-16T08:25:01.082382"
+}
+
+
+-------------------------------------------------
+GET /inventorys/ai/forecast/expiration-risk (Detect products at risk of expiration)
+days_threshold (interger)(query) : Days until expiration threshold
+
+	
+Response body
+
+{
+  "success": true,
+  "at_risk_products": [],
+  "total_at_risk": 0,
+  "analysis_date": "2026-05-16T08:27:30.979390"
+}
+
+
+==========================================================================
+POST /inventorys/ai/recommendations/inventory (get inventory replenishment recommendation for a product)
+ (Get inventory replenishment recommendation for a product
+Business Logic: recommended_import = forecast_next_days - current_inventory - safety_stock)
+
+Request body :
+{
+  "product_id": 180004,
+  "branch_id": 1,
+  "days_ahead": 7
+}
+
+Response body
+
+{
+  "success": true,
+  "product_id": 1,
+  "product_name": "Cà phê Arabica",
+  "branch_id": 1,
+  "current_inventory": 0,
+  "forecast_next_days": 0,
+  "safety_stock": 0,
+  "recommended_import_quantity": 0,
+  "recommendation_note": "Current inventory is sufficient for forecasted demand",
+  "created_at": "2026-05-16T08:30:01.802734"
+}
+
+Request body :
+{
+  "product_id": 180004,
+  "branch_id": 60001,
+  "days_ahead": 7
+}
+
+{
+  "success": true,
+  "product_id": 180004,
+  "product_name": "Mì Hảo Hảo vị tôm chua cay gói",
+  "branch_id": 60001,
+  "current_inventory": 60,
+  "forecast_next_days": 158,
+  "safety_stock": 29.89,
+  "recommended_import_quantity": 68,
+  "recommendation_note": "Demand exceeds safety threshold. Import 68.11290322580645 units",
+  "created_at": "2026-05-21T13:55:30.086257"
+}
+--------------------------------------
+
+POST /api/v1/recommendations/inventory-bulk (Get inventory recommendations for multiple products/branches)
+
+product_ids (query) :
+branch_ids (query) :
+days_ahead (integer) (query) :
+
+	
+Response body
+{
+  "success": true,
+  "recommendations": [
+    {
+      "success": true,
+      "product_id": 180004,
+      "product_name": "Mì Hảo Hảo vị tôm chua cay gói",
+      "branch_id": 1,
+      "current_inventory": 2118,
+      "forecast_next_days": 403.43,
+      "safety_stock": 84.9,
+      "recommended_import_quantity": 0,
+      "recommendation_note": "Current inventory is sufficient for forecasted demand",
+      "created_at": "2026-05-16T08:32:04.389291"
+    }
+  ],
+  "total_count": 1,
+  "created_at": "2026-05-16T08:32:04.389291"
+}
+
+------------------------------
+
+GET /api/v1/recommendations/stock-transfer (get stock transfer recommendation for a product)
+
+ (Get stock transfer recommendations for a product
+Recommends moving inventory from branches with excess to branches with shortage)
+  ("forecast_demand": là dự đoán mức tiêu thụ,
+  balance là mức trên lệch dự đoán và tồn kho,
+  "surplus": là số lượng phần dư có thể chuyển đi,
+  "shortage": là phần thiếu để đề xuất nhận thêm (nhập hàng hoặc, điều chuyển hàng từ các chi nhánh khác)
+ )
+product_id  (integer)(query)(required) : product Id
+days_ahead (integer) (query) : Forecast days
+
+Response body
+{
+  "success": true,
+  "product_id": 180004,
+  "transfer_recommendations": [],
+  "total_recommendations": 0,
+  "branch_analysis": [
+    {
+      "branch_id": 1,
+      "branch_name": "Chi nhánh Quận 1",
+      "current_inventory": 2118,
+      "forecast_demand": 403.4338150024414,
+      "balance": 1714.5661849975586,
+      "surplus": 1714.5661849975586,
+      "shortage": 0
+    },
+    {
+      "branch_id": 30001,
+      "branch_name": "Chi nhánh Hòa Hải",
+      "current_inventory": 1156,
+      "forecast_demand": 289.84615384615387,
+      "balance": 866.1538461538462,
+      "surplus": 866.1538461538462,
+      "shortage": 0
+    },
+    {
+      "branch_id": 60001,
+      "branch_name": "Chi Nhánh Ngũ Hành Sơn",
+      "current_inventory": 806,
+      "forecast_demand": 139.4731182795699,
+      "balance": 666.5268817204301,
+      "surplus": 666.5268817204301,
+      "shortage": 0
+    }
+  ],
+  "created_at": "2026-05-16T08:34:54.052028"
+}
+
+--
+GET /api/v1/recommendations/stock-transfer (get stock transfer recommendation for a product)
+
+ (Get stock transfer recommendations for a product
+Recommends moving inventory from branches with excess to branches with shortage)
+  ("forecast_demand": là dự đoán mức tiêu thụ,
+  balance là mức trên lệch dự đoán và tồn kho,
+  "surplus": là số lượng phần dư có thể chuyển đi,
+  "shortage": là phần thiếu để đề xuất nhận thêm (nhập hàng hoặc, điều chuyển hàng từ các chi nhánh khác)
+ )
+product_id  (integer)(query)(required) : product Id
+days_ahead (integer) (query) : Forecast days
+
+({
+  "success": true,
+  "product_id": 180004,
+  "transfer_recommendations": [
+    {
+      "from_branch_id": 1,
+      "from_branch_name": "Chi nhánh Quận 1",
+      "to_branch_id": 60001,
+      "to_branch_name": "Chi Nhánh Ngũ Hành Sơn",
+      "transfer_quantity": 79,
+      "reason": "Chi Nhánh Ngũ Hành Sơn forecast shortage (79 units)",
+      "confidence_score": 0.95,
+      "priority": 10
+    }
+  ],
+  "total_recommendations": 1,
+  "branch_analysis": [
+    {
+      "branch_id": 1,
+      "branch_name": "Chi nhánh Quận 1",
+      "current_inventory": 2118,
+      "forecast_demand": 403.4338150024414,
+      "balance": 1714.5661849975586,
+      "surplus": 1635.0930667179887,
+      "shortage": 0
+    },
+    {
+      "branch_id": 30001,
+      "branch_name": "Chi nhánh Hòa Hải",
+      "current_inventory": 1156,
+      "forecast_demand": 289.84615384615387,
+      "balance": 866.1538461538462,
+      "surplus": 866.1538461538462,
+      "shortage": 0
+    },
+    {
+      "branch_id": 60001,
+      "branch_name": "Chi Nhánh Ngũ Hành Sơn",
+      "current_inventory": 60,
+      "forecast_demand": 139.4731182795699,
+      "balance": -79.47311827956989,
+      "surplus": 0,
+      "shortage": 0
+    }
+  ],
+  "created_at": "2026-05-21T13:54:06.465090"
+})
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+POST /inventorys/ai/chatAIAInventory
+
+{
+  "product_id": 180004,
+  "branch_id": 60001,
+  "days_ahead": 7
+}
+
+
+Response body
+{
+  "recommendation": {
+    "success": true,
+    "product_id": 180004,
+    "product_name": "Mì Hảo Hảo vị tôm chua cay gói",
+    "branch_id": 60001,
+    "current_inventory": 60,
+    "forecast_next_days": 158,
+    "safety_stock": 29.89,
+    "recommended_import_quantity": 68,
+    "recommendation_note": "Demand exceeds safety threshold. Import 68.11290322580645 units",
+    "created_at": "2026-05-22T08:52:31.395355"
+  },
+  "stockTransfer": {
+    "success": true,
+    "product_id": 180004,
+    "transfer_recommendations": [
+      {
+        "from_branch_id": 1,
+        "from_branch_name": "Chi nhánh Quận 1",
+        "to_branch_id": 60001,
+        "to_branch_name": "Chi Nhánh Ngũ Hành Sơn",
+        "transfer_quantity": 79,
+        "reason": "Chi Nhánh Ngũ Hành Sơn forecast shortage (79 units)",
+        "confidence_score": 0.95,
+        "priority": 10
+      }
+    ],
+    "total_recommendations": 1,
+    "branch_analysis": [
+      {
+        "branch_id": 1,
+        "branch_name": "Chi nhánh Quận 1",
+        "current_inventory": 2118,
+        "forecast_demand": 403.4338150024414,
+        "balance": 1714.5661849975586,
+        "surplus": 1635.0930667179887,
+        "shortage": 0
+      },
+      {
+        "branch_id": 30001,
+        "branch_name": "Chi nhánh Hòa Hải",
+        "current_inventory": 1156,
+        "forecast_demand": 289.84615384615387,
+        "balance": 866.1538461538462,
+        "surplus": 866.1538461538462,
+        "shortage": 0
+      },
+      {
+        "branch_id": 60001,
+        "branch_name": "Chi Nhánh Ngũ Hành Sơn",
+        "current_inventory": 60,
+        "forecast_demand": 139.4731182795699,
+        "balance": -79.47311827956989,
+        "surplus": 0,
+        "shortage": 0
+      }
+    ],
+    "created_at": "2026-05-22T08:52:31.663482"
+  },
+  "aiSuggestion": {
+    "response": "**Kế hoạch tiêu thụ và phân phối cho sản phẩm “Mì Hảo Hảo vị tôm chua cay gói” (ID = 180004)**  \n\n- **Bước 1: Chuyển hàng nội bộ**  \n  - **Chi nhánh gửi**: Chi nhánh Quận 1 (ID = 1) – hiện có tồn 2 118 đơn vị, dư thừa 1 635 đơn vị.  \n  - **Chi nhánh nhận**: Chi Nhánh Ngũ Hành Sơn (ID = 60001) – hiện có tồn 60 đơn vị, dự báo thiếu 79,47 đơn vị.  \n  - **Số lượng chuyển**: 79 đơn vị (theo đề xuất, độ tin cậy 0.95, ưu tiên 10).  \n  - **Lý do**: Đáp ứng ngay nhu cầu dự báo của Ngũ Hành Sơn, giảm nguy cơ thiếu hụt.  \n\n- **Kết quả sau chuyển**:  \n  - Tồn tại Ngũ Hành Sơn = 60 + 79 = 139 đơn vị.  \n  - Dự báo nhu cầu trong 7 ngày = 139,47 đơn vị → gần như cân bằng (chênh lệch < 1 đơn vị).  \n\n- **Bước 2: Đánh giá nhu cầu nhập thêm**  \n  - Đề xuất nhập ban đầu là 68 đơn vị, đã bao gồm mức an toàn (safety_stock ≈ 30).  \n  - Sau khi nhận chuyển 79 đơn vị, nhu cầu thực tế để duy trì mức an toàn đã được đáp ứng; không còn thiếu hụt đáng kể.  \n  - **Khuyến nghị**: Không thực hiện nhập bổ sung tại thời điểm này. Nếu muốn duy trì mức an toàn, có thể lên kế hoạch nhập trong kỳ tiếp theo dựa trên dự báo mới.\n\n- **Hành động tiếp theo**  \n  1. **Thực hiện lệnh chuyển** 79 đơn vị từ Chi nhánh Quận 1 sang Chi Nhánh Ngũ Hành Sơn ngay lập tức.  \n  2. **Giám sát** tồn kho Ngũ Hành Sơn trong 2‑3 ngày tới để xác nhận không còn thiếu hụt.  \n  3. **Cập nhật hệ thống** sau khi chuyển hoàn tất, để hệ thống tự động điều chỉnh dự báo nhập cho kỳ tiếp theo.  \n\n**Kết luận**:  \n- Chuyển hàng nội bộ là giải pháp ưu tiên và đủ để đáp ứng nhu cầu dự báo của Chi Nhánh Ngũ Hành Sơn.  \n- Không cần nhập thêm hàng trong vòng 7 ngày tới; sẽ xem xét lại khi có dự báo mới.",
+   
+      }
+  
+}

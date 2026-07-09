@@ -1,0 +1,202 @@
+PATH /cart-items/update/{id} 
+
+{
+}
+
+	response có trả thêm về unit
+Response body
+{
+  "data": {
+    "cartItemId": 480003,
+    "quantity": 1,
+    "createAt": "2026-05-08T07:02:36.000Z",
+    "updateAt": "2026-05-08T14:36:04.000Z",
+    "cart": {
+      "cartId": 1,
+      "createAt": "2026-04-02T18:51:50.000Z",
+      "updateAt": null
+    },
+    "product": {
+      "productId": 1,
+      "name": "Cà phê Arabica",
+      "description": "Sản phẩm nguyên chất",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775130190708_a4hgwf_cafe1.jpg",
+      "title": "sản phẩm cafe nguyên chất",
+      "blogProduct": "Thông tin chi tiết...",
+      "price": "129000.00",
+      "baseUnit": "chai",
+      "reviewCount": 0,
+      "starAvg": "0.00",
+      "status": "y",
+      "createDate": "2026-04-02T03:33:32.000Z",
+      "updateDate": "2026-05-08T10:53:35.000Z"
+    },
+    "unit": {
+      "unitId": 60003,
+      "nameConvertUnit": "thùng",
+      "priceUnit": "600000.00",
+      "convertValueBaseUnit": "10.00"
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+------------------------
+
+
+POST /cart-items
+
+request body :
+
+{
+  "cartId": 60001,
+  "productId": 1,
+  "unitId": 90001, 
+  "quantity": 2
+}
+
+(bổ sung thêm unitId)
+
+	
+Response body
+Download
+{
+  "data": {
+    "cartItemId": 510001,
+    "quantity": 2,
+    "createAt": "2026-05-08T07:39:34.000Z",
+    "updateAt": null,
+    "cart": {
+      "cartId": 60001,
+      "createAt": "2026-04-12T01:16:00.000Z",
+      "updateAt": null,
+      "user": {
+        "userId": 30002,
+        "fullName": "Huỳnh Bá Hưng ciusiuto 123",
+        "passWord": "$2b$10$2GlXVQHu7q8Ect49OLslKuAXDwEjNjvX1cjkEsmQf2Nv/XIHTvcLK",
+        "email": "huynhhungprotk01@gmail.com",
+        "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776417457860_hawtxa_ironman.jpg",
+        "phoneNumber": "0898171650",
+        "address": null,
+        "birthDay": "1998-12-30T00:00:00.000Z",
+        "gender": "male",
+        "isActive": "y",
+        "createDate": "2026-04-07T19:30:09.000Z",
+        "updateDate": null,
+        "role": "customer"
+      }
+    },
+    "product": {
+      "productId": 1,
+      "name": "Cà phê Arabica",
+      "description": "Sản phẩm nguyên chất",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775130190708_a4hgwf_cafe1.jpg",
+      "title": "sản phẩm cafe nguyên chất",
+      "blogProduct": "Thông tin chi tiết...",
+      "price": "129000.00",
+      "baseUnit": "chai",
+      "reviewCount": 0,
+      "starAvg": "0.00",
+      "status": "y",
+      "createDate": "2026-04-02T03:33:32.000Z",
+      "updateDate": "2026-05-08T10:53:35.000Z",
+      "category": {
+        "CategoryEntityId": 1,
+        "name": "Cà phê",
+        "parentId": null
+      },
+      "images": [
+        {
+          "imageId": 3,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775130190708_a4hgwf_cafe1.jpg",
+          "description": "ảnh sản phẩm cafe",
+          "uploadDate": "2026-04-02T04:43:13.000Z"
+        },
+        {
+          "imageId": 2,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775130190709_kuiqqk_cafeviet.jpg",
+          "description": "ảnh sản phẩm cafe",
+          "uploadDate": "2026-04-02T04:43:12.000Z"
+        },
+        {
+          "imageId": 1,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775130095898_phliox_cafe.jpg",
+          "description": "Hình chụp sản phẩm cafe",
+          "uploadDate": "2026-04-02T04:41:38.000Z"
+        }
+      ]
+    },
+    "unit": {
+      "unitId": 90001,
+      "nameConvertUnit": "chai",
+      "priceUnit": "129000.00",
+      "convertValueBaseUnit": "1.00"
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+-----------------
+
+
+GET /cart-items/FilterPagination (lọc cart item có phân trang)
+
+productId (number) (query) : 
+cartId (number) (query) : 
+limit (required)(number)(query) :
+page (required)(number)(query) :
+
+response có trả thêm về unit
+	
+Response body
+
+{
+  "data": {
+    "cartItems": [
+      {
+        "cartItemId": 510001,
+        "quantity": 2,
+        "createAt": "2026-05-08T07:39:34.000Z",
+        "updateAt": null,
+        "cart": {
+          "cartId": 60001,
+          "createAt": "2026-04-12T01:16:00.000Z",
+          "updateAt": null
+        },
+        "product": {
+          "productId": 1,
+          "name": "Cà phê Arabica",
+          "description": "Sản phẩm nguyên chất",
+          "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775130190708_a4hgwf_cafe1.jpg",
+          "title": "sản phẩm cafe nguyên chất",
+          "blogProduct": "Thông tin chi tiết...",
+          "price": "129000.00",
+          "baseUnit": "chai",
+          "reviewCount": 0,
+          "starAvg": "0.00",
+          "status": "y",
+          "createDate": "2026-04-02T03:33:32.000Z",
+          "updateDate": "2026-05-08T10:53:35.000Z"
+        },
+        "unit": {
+          "unitId": 90001,
+          "nameConvertUnit": "chai",
+          "priceUnit": "129000.00",
+          "convertValueBaseUnit": "1.00"
+        }
+      }
+    ],
+    "countCartItems": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+---------------
+
+DELETE /cart-items/{id} (như cũ không thay đổi)
+

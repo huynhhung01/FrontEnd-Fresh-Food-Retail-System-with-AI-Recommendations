@@ -1,0 +1,740 @@
+
+- stock_transfer_items
+ POST /stock-transfer-items/stockTransfersAndItems
+
+ request body :
+ 
+{
+  "items": [
+    {
+      "productId": 60001,
+      "batchId": 60001,
+      "quantity": 10,
+      "note": "Đóng gói cẩn thận"
+    }
+  ],
+  "fromBranchId": 60001,
+  "toBranchId": 1,
+  "createById": 30001,
+  "status": "pending",
+  "note": "Chuyển hàng gấp"
+}
+ createbyId : người tạo lệnh chuyển hàng
+
+ response body :
+
+{
+  "data": {
+    "stockTransferId": 1,
+    "status": "pending",
+    "note": "Chuyển hàng gấp",
+    "createAt": "2026-05-05T03:00:16.000Z",
+    "approvedAt": null,
+    "completedAt": null,
+    "updateAt": null,
+    "fromBranch": {
+      "branchId": 60001,
+      "name": "Chi Nhánh Ngũ Hành Sơn",
+      "phone": "0898171650",
+      "email": "huynhhungprotk01@gmail.com",
+      "city": "Thành phố Đà Nẵng",
+      "ward": "Phường Phường Hoà Hải",
+      "district": "Quận Ngũ Hành Sơn",
+      "street": "Lê Văn Hiến",
+      "openTime": "08:00",
+      "closeTime": "21:00",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776140640331_x8x08h_branch3.jpg",
+      "isActive": "y"
+    },
+    "toBranch": {
+      "branchId": 1,
+      "name": "Chi nhánh Quận 1",
+      "phone": "123456789",
+      "email": "",
+      "city": "TP.HCM",
+      "ward": "Phường Bến Nghé",
+      "district": "Quận 1",
+      "street": "123 Lê Lợi",
+      "openTime": "08:00",
+      "closeTime": "22:00",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+      "isActive": "y"
+    },
+    "createdBy": {
+      "userId": 30001,
+      "fullName": "huỳnh bá hưng ciuto",
+      "passWord": "$2b$10$beLUNhRK0UD/D7s10A9Nue79nM9ySbafmt0pcarjDCIqQxDbD7Tr2",
+      "email": "huynhhungprotk02@gmail.com",
+      "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775093646962_ch9b52_trump1.png",
+      "phoneNumber": "0898171650",
+      "address": null,
+      "birthDay": "2004-10-15T00:00:00.000Z",
+      "gender": "other",
+      "isActive": "y",
+      "createDate": "2026-04-07T19:26:31.000Z",
+      "updateDate": null,
+      "role": "admin"
+    },
+    "stockTransferItems": [
+      {
+        "stockTransferItemId": 1,
+        "quantity": 10,
+        "note": "Đóng gói cẩn thận",
+        "createAt": "2026-05-05T03:00:17.000Z",
+        "updateAt": null,
+        "batchProduct": {
+          "batchId": 60001,
+          "importPrice": "40000.00",
+          "sellPrice": "60000.00",
+          "amount": 191,
+          "manufactureDate": "2026-04-14",
+          "expirationDate": "2026-06-18",
+          "importDate": "2026-04-14T20:19:24.000Z",
+          "updateDate": null
+        }
+      }
+    ]
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+-------------------------------
+
+GET /stock-transfer-items (lấy tất cả các stock-transfer-items)
+
+ response body 
+
+{
+  "data": [
+    {
+      "stockTransferItemId": 1,
+      "quantity": 10,
+      "note": "Đóng gói cẩn thận",
+      "createAt": "2026-05-05T03:00:17.000Z",
+      "updateAt": null,
+      "stockTransfer": {
+        "stockTransferId": 1,
+        "status": "approved",
+        "note": "Chuyển hàng gấp",
+        "createAt": "2026-05-05T03:00:16.000Z",
+        "approvedAt": "2026-05-05T03:04:23.000Z",
+        "completedAt": null,
+        "updateAt": "2026-05-05T03:04:23.000Z"
+      },
+      "batchProduct": {
+        "batchId": 60001,
+        "importPrice": "40000.00",
+        "sellPrice": "60000.00",
+        "amount": 171,
+        "manufactureDate": "2026-04-14",
+        "expirationDate": "2026-06-18",
+        "importDate": "2026-04-14T20:19:24.000Z",
+        "updateDate": "2026-05-05T03:04:22.000Z"
+      }
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+-----------------------
+
+
+GET /stock-transfer-items/GetAllPagination  (lấy danh sách stock transfer items có phân trang)
+ /stock-transfer-items/GetAllPagination?page=1&limit=10
+ 
+ limit (number)(required) : 10
+ page (number) (required) : 1
+
+{
+  "data": {
+    "stockTransferItems": [
+      {
+        "stockTransferItemId": 1,
+        "quantity": 10,
+        "note": "Đóng gói cẩn thận",
+        "createAt": "2026-05-05T03:00:17.000Z",
+        "updateAt": null,
+        "stockTransfer": {
+          "stockTransferId": 1,
+          "status": "approved",
+          "note": "Chuyển hàng gấp",
+          "createAt": "2026-05-05T03:00:16.000Z",
+          "approvedAt": "2026-05-05T03:04:23.000Z",
+          "completedAt": null,
+          "updateAt": "2026-05-05T03:04:23.000Z"
+        },
+        "batchProduct": {
+          "batchId": 60001,
+          "importPrice": "40000.00",
+          "sellPrice": "60000.00",
+          "amount": 171,
+          "manufactureDate": "2026-04-14",
+          "expirationDate": "2026-06-18",
+          "importDate": "2026-04-14T20:19:24.000Z",
+          "updateDate": "2026-05-05T03:04:22.000Z"
+        }
+      }
+    ],
+    "countStockTransferItems": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+--------------------
+
+GET /stock-transfer-items/FilterPagination (lọc stock transfer items có phân trang)
+  /stock-transfer-items/FilterPagination?page=1&limit=10&stockTransferId=&batchId=
+
+ batchId (number) : 1
+ stockTransferId (number) : 1
+ limit (number)(required) : 10
+ page (number)(required) : 1
+
+ response body :
+ {
+  "data": {
+    "stockTransferItems": [
+      {
+        "stockTransferItemId": 1,
+        "quantity": 10,
+        "note": "Đóng gói cẩn thận",
+        "createAt": "2026-05-05T03:00:17.000Z",
+        "updateAt": null,
+        "stockTransfer": {
+          "stockTransferId": 1,
+          "status": "approved",
+          "note": "Chuyển hàng gấp",
+          "createAt": "2026-05-05T03:00:16.000Z",
+          "approvedAt": "2026-05-05T03:04:23.000Z",
+          "completedAt": null,
+          "updateAt": "2026-05-05T03:04:23.000Z"
+        },
+        "batchProduct": {
+          "batchId": 60001,
+          "importPrice": "40000.00",
+          "sellPrice": "60000.00",
+          "amount": 171,
+          "manufactureDate": "2026-04-14",
+          "expirationDate": "2026-06-18",
+          "importDate": "2026-04-14T20:19:24.000Z",
+          "updateDate": "2026-05-05T03:04:22.000Z"
+        }
+      }
+    ],
+    "countStockTransferItems": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+-------------------------
+
+GET /stock-transfer-items/{id} (lấy stock transfer item theo id)
+
+ id (string)(required) : stock transfer item ID
+ 
+ response body :
+
+ {
+  "data": {
+    "stockTransferItemId": 1,
+    "quantity": 10,
+    "note": "Đóng gói cẩn thận",
+    "createAt": "2026-05-05T03:00:17.000Z",
+    "updateAt": null,
+    "stockTransfer": {
+      "stockTransferId": 1,
+      "status": "approved",
+      "note": "Chuyển hàng gấp",
+      "createAt": "2026-05-05T03:00:16.000Z",
+      "approvedAt": "2026-05-05T03:04:23.000Z",
+      "completedAt": null,
+      "updateAt": "2026-05-05T03:04:23.000Z"
+    },
+    "batchProduct": {
+      "batchId": 60001,
+      "importPrice": "40000.00",
+      "sellPrice": "60000.00",
+      "amount": 171,
+      "manufactureDate": "2026-04-14",
+      "expirationDate": "2026-06-18",
+      "importDate": "2026-04-14T20:19:24.000Z",
+      "updateDate": "2026-05-05T03:04:22.000Z"
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+-----------------
+
+DELETE /stock-transfer-items/{id} (xóa theo id)
+ id (string)(required): 
+ 
+ response body :
+{
+  "data": null,
+  "message": "server was successful",
+  "statusCode": 200
+} 
+
+--------------
+
+ PATCH /stock-transfer-items/update/{id} update stock-transer-items
+
+  id (string)(required) : id
+
+ request body (required)
+  {}
+
+  response body :
+
+  {
+  "data": {
+    "stockTransferItemId": 1,
+    "quantity": 10,
+    "note": "Đóng gói cẩn thận nha",
+    "createAt": "2026-05-05T03:00:17.000Z",
+    "updateAt": "2026-05-05T09:04:37.000Z",
+    "stockTransfer": {
+      "stockTransferId": 1,
+      "status": "approved",
+      "note": "Chuyển hàng gấp",
+      "createAt": "2026-05-05T03:00:16.000Z",
+      "approvedAt": "2026-05-05T03:04:23.000Z",
+      "completedAt": null,
+      "updateAt": "2026-05-05T03:04:23.000Z"
+    },
+    "batchProduct": {
+      "batchId": 60001,
+      "importPrice": "40000.00",
+      "sellPrice": "60000.00",
+      "amount": 171,
+      "manufactureDate": "2026-04-14",
+      "expirationDate": "2026-06-18",
+      "importDate": "2026-04-14T20:19:24.000Z",
+      "updateDate": "2026-05-05T03:04:22.000Z"
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+==================================================
+
+- Stock_transfer
+
+PATCH /stock-transfers/update/{id}  
+(dùng để update trạng thái của stock_transfer , 
+"approved" để xác nhận chuyển kho và update inventory và batch product từ brach from
+"completed" để bên to branch xác nhận hàng đã giao tới to branch để update inventory product và tạo mới batch product)
+)
+
+ id (string) (required) : 1
+
+ request body :
+
+{
+ "status": "approved"
+}
+
+ response body :
+
+{
+  "data": {
+    "stockTransferId": 1,
+    "status": "approved",
+    "note": "Chuyển hàng gấp",
+    "createAt": "2026-05-05T03:00:16.000Z",
+    "approvedAt": "2026-05-05T03:04:23.000Z",
+    "completedAt": null,
+    "updateAt": "2026-05-05T03:04:23.000Z",
+    "fromBranch": {
+      "branchId": 60001,
+      "name": "Chi Nhánh Ngũ Hành Sơn",
+      "phone": "0898171650",
+      "email": "huynhhungprotk01@gmail.com",
+      "city": "Thành phố Đà Nẵng",
+      "ward": "Phường Phường Hoà Hải",
+      "district": "Quận Ngũ Hành Sơn",
+      "street": "Lê Văn Hiến",
+      "openTime": "08:00",
+      "closeTime": "21:00",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776140640331_x8x08h_branch3.jpg",
+      "isActive": "y"
+    },
+    "toBranch": {
+      "branchId": 1,
+      "name": "Chi nhánh Quận 1",
+      "phone": "123456789",
+      "email": "",
+      "city": "TP.HCM",
+      "ward": "Phường Bến Nghé",
+      "district": "Quận 1",
+      "street": "123 Lê Lợi",
+      "openTime": "08:00",
+      "closeTime": "22:00",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+      "isActive": "y"
+    },
+    "createdBy": {
+      "userId": 30001,
+      "fullName": "huỳnh bá hưng ciuto",
+      "passWord": "$2b$10$beLUNhRK0UD/D7s10A9Nue79nM9ySbafmt0pcarjDCIqQxDbD7Tr2",
+      "email": "huynhhungprotk02@gmail.com",
+      "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775093646962_ch9b52_trump1.png",
+      "phoneNumber": "0898171650",
+      "address": null,
+      "birthDay": "2004-10-15T00:00:00.000Z",
+      "gender": "other",
+      "isActive": "y",
+      "createDate": "2026-04-07T19:26:31.000Z",
+      "updateDate": null,
+      "role": "admin"
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+-------------------
+
+ GET /stock-transfers (lấy tất cả các phiếu chuyển hàng)
+
+ response body :
+ {
+  "data": [
+    {
+      "stockTransferId": 1,
+      "status": "approved",
+      "note": "Chuyển hàng gấp",
+      "createAt": "2026-05-05T03:00:16.000Z",
+      "approvedAt": "2026-05-05T03:04:23.000Z",
+      "completedAt": null,
+      "updateAt": "2026-05-05T03:04:23.000Z",
+      "fromBranch": {
+        "branchId": 60001,
+        "name": "Chi Nhánh Ngũ Hành Sơn",
+        "phone": "0898171650",
+        "email": "huynhhungprotk01@gmail.com",
+        "city": "Thành phố Đà Nẵng",
+        "ward": "Phường Phường Hoà Hải",
+        "district": "Quận Ngũ Hành Sơn",
+        "street": "Lê Văn Hiến",
+        "openTime": "08:00",
+        "closeTime": "21:00",
+        "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776140640331_x8x08h_branch3.jpg",
+        "isActive": "y"
+      },
+      "toBranch": {
+        "branchId": 1,
+        "name": "Chi nhánh Quận 1",
+        "phone": "123456789",
+        "email": "",
+        "city": "TP.HCM",
+        "ward": "Phường Bến Nghé",
+        "district": "Quận 1",
+        "street": "123 Lê Lợi",
+        "openTime": "08:00",
+        "closeTime": "22:00",
+        "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+        "isActive": "y"
+      },
+      "createdBy": {
+        "userId": 30001,
+        "fullName": "huỳnh bá hưng ciuto",
+        "passWord": "$2b$10$beLUNhRK0UD/D7s10A9Nue79nM9ySbafmt0pcarjDCIqQxDbD7Tr2",
+        "email": "huynhhungprotk02@gmail.com",
+        "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775093646962_ch9b52_trump1.png",
+        "phoneNumber": "0898171650",
+        "address": null,
+        "birthDay": "2004-10-15T00:00:00.000Z",
+        "gender": "other",
+        "isActive": "y",
+        "createDate": "2026-04-07T19:26:31.000Z",
+        "updateDate": null,
+        "role": "admin"
+      }
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+------------------
+
+ GET /stock-transfers/GetAllPagination (lấy tất phiếu chuyển hàng có phân trang)
+
+ limit (number) (required) : 10
+ page (number) (required) : 1
+
+  
+ response body :
+ 
+{
+  "data": {
+    "stockTransfers": [
+      {
+        "stockTransferId": 1,
+        "status": "approved",
+        "note": "Chuyển hàng gấp",
+        "createAt": "2026-05-05T03:00:16.000Z",
+        "approvedAt": "2026-05-05T03:04:23.000Z",
+        "completedAt": null,
+        "updateAt": "2026-05-05T03:04:23.000Z",
+        "fromBranch": {
+          "branchId": 60001,
+          "name": "Chi Nhánh Ngũ Hành Sơn",
+          "phone": "0898171650",
+          "email": "huynhhungprotk01@gmail.com",
+          "city": "Thành phố Đà Nẵng",
+          "ward": "Phường Phường Hoà Hải",
+          "district": "Quận Ngũ Hành Sơn",
+          "street": "Lê Văn Hiến",
+          "openTime": "08:00",
+          "closeTime": "21:00",
+          "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776140640331_x8x08h_branch3.jpg",
+          "isActive": "y"
+        },
+        "toBranch": {
+          "branchId": 1,
+          "name": "Chi nhánh Quận 1",
+          "phone": "123456789",
+          "email": "",
+          "city": "TP.HCM",
+          "ward": "Phường Bến Nghé",
+          "district": "Quận 1",
+          "street": "123 Lê Lợi",
+          "openTime": "08:00",
+          "closeTime": "22:00",
+          "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+          "isActive": "y"
+        },
+        "createdBy": {
+          "userId": 30001,
+          "fullName": "huỳnh bá hưng ciuto",
+          "passWord": "$2b$10$beLUNhRK0UD/D7s10A9Nue79nM9ySbafmt0pcarjDCIqQxDbD7Tr2",
+          "email": "huynhhungprotk02@gmail.com",
+          "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775093646962_ch9b52_trump1.png",
+          "phoneNumber": "0898171650",
+          "address": null,
+          "birthDay": "2004-10-15T00:00:00.000Z",
+          "gender": "other",
+          "isActive": "y",
+          "createDate": "2026-04-07T19:26:31.000Z",
+          "updateDate": null,
+          "role": "admin"
+        }
+      }
+    ],
+    "countStockTransfers": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+-------------------
+
+GET /stock-transfers/FilterPagination (lọc stock transfer có phân trang)
+
+  /stock-transfers/FilterPagination?page=1&limit=10&fromBranchId=&toBranchId=&createById=&status=
+
+ status (string)(query) : pending
+ createById (number)(query) : 1
+ toBranchId (number)(query) : 2
+ fromBranchId (number)(query) : 1
+ limt (number)(query)(required) : 10
+ page (number)(query)(required) : 1
+
+
+ response body :
+
+{
+  "data": {
+    "stockTransfers": [
+      {
+        "stockTransferId": 1,
+        "status": "approved",
+        "note": "Chuyển hàng gấp",
+        "createAt": "2026-05-05T03:00:16.000Z",
+        "approvedAt": "2026-05-05T03:04:23.000Z",
+        "completedAt": null,
+        "updateAt": "2026-05-05T03:04:23.000Z",
+        "fromBranch": {
+          "branchId": 60001,
+          "name": "Chi Nhánh Ngũ Hành Sơn",
+          "phone": "0898171650",
+          "email": "huynhhungprotk01@gmail.com",
+          "city": "Thành phố Đà Nẵng",
+          "ward": "Phường Phường Hoà Hải",
+          "district": "Quận Ngũ Hành Sơn",
+          "street": "Lê Văn Hiến",
+          "openTime": "08:00",
+          "closeTime": "21:00",
+          "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776140640331_x8x08h_branch3.jpg",
+          "isActive": "y"
+        },
+        "toBranch": {
+          "branchId": 1,
+          "name": "Chi nhánh Quận 1",
+          "phone": "123456789",
+          "email": "",
+          "city": "TP.HCM",
+          "ward": "Phường Bến Nghé",
+          "district": "Quận 1",
+          "street": "123 Lê Lợi",
+          "openTime": "08:00",
+          "closeTime": "22:00",
+          "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+          "isActive": "y"
+        },
+        "createdBy": {
+          "userId": 30001,
+          "fullName": "huỳnh bá hưng ciuto",
+          "passWord": "$2b$10$beLUNhRK0UD/D7s10A9Nue79nM9ySbafmt0pcarjDCIqQxDbD7Tr2",
+          "email": "huynhhungprotk02@gmail.com",
+          "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775093646962_ch9b52_trump1.png",
+          "phoneNumber": "0898171650",
+          "address": null,
+          "birthDay": "2004-10-15T00:00:00.000Z",
+          "gender": "other",
+          "isActive": "y",
+          "createDate": "2026-04-07T19:26:31.000Z",
+          "updateDate": null,
+          "role": "admin"
+        }
+      }
+    ],
+    "countStockTransfers": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+---------------
+
+ GET /stock-transfers/{id} (lấy chi tiết phiếu chuyển hàng)
+
+ id (string)(required) : stock transfer Id
+
+ response body :
+
+{
+  "data": {
+    "stockTransferId": 1,
+    "status": "approved",
+    "note": "Chuyển hàng gấp",
+    "createAt": "2026-05-05T03:00:16.000Z",
+    "approvedAt": "2026-05-05T03:04:23.000Z",
+    "completedAt": null,
+    "updateAt": "2026-05-05T03:04:23.000Z",
+    "fromBranch": {
+      "branchId": 60001,
+      "name": "Chi Nhánh Ngũ Hành Sơn",
+      "phone": "0898171650",
+      "email": "huynhhungprotk01@gmail.com",
+      "city": "Thành phố Đà Nẵng",
+      "ward": "Phường Phường Hoà Hải",
+      "district": "Quận Ngũ Hành Sơn",
+      "street": "Lê Văn Hiến",
+      "openTime": "08:00",
+      "closeTime": "21:00",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776140640331_x8x08h_branch3.jpg",
+      "isActive": "y"
+    },
+    "toBranch": {
+      "branchId": 1,
+      "name": "Chi nhánh Quận 1",
+      "phone": "123456789",
+      "email": "",
+      "city": "TP.HCM",
+      "ward": "Phường Bến Nghé",
+      "district": "Quận 1",
+      "street": "123 Lê Lợi",
+      "openTime": "08:00",
+      "closeTime": "22:00",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+      "isActive": "y"
+    },
+    "createdBy": {
+      "userId": 30001,
+      "fullName": "huỳnh bá hưng ciuto",
+      "passWord": "$2b$10$beLUNhRK0UD/D7s10A9Nue79nM9ySbafmt0pcarjDCIqQxDbD7Tr2",
+      "email": "huynhhungprotk02@gmail.com",
+      "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775093646962_ch9b52_trump1.png",
+      "phoneNumber": "0898171650",
+      "address": null,
+      "birthDay": "2004-10-15T00:00:00.000Z",
+      "gender": "other",
+      "isActive": "y",
+      "createDate": "2026-04-07T19:26:31.000Z",
+      "updateDate": null,
+      "role": "admin"
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+------------------
+
+DELETE /stock-transfers/{id}
+
+ id (string)(required) : id
+
+
+
+ =================================================
+
+
+ GET /order-items/TotalQuantitySold (tính tổng số lượng đã bán theo sản phẩm và chi nhánh)
+
+/order-items/TotalQuantitySold?productId=&branchId=
+
+branchId (number)(query) : branch Id
+productId (number)(query)(required) : product Id
+
+Response body (nếu không có branchId trong request)
+
+{
+  "data": {
+    "totalQuantity": [
+      {
+        "branchId": 1,
+        "productId": 270002,
+        "totalQuantity": 1230
+      },
+      {
+        "branchId": 1,
+        "productId": 270002,
+        "totalQuantity": 2256
+      },
+      {
+        "branchId": 1,
+        "productId": 270002,
+        "totalQuantity": 2520
+      }
+    ]
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+Response body (nếu có thêm branchId trong request)
+{
+  "data": {
+    "totalQuantity": {
+      "branchId": 1,
+      "productId": 270002,
+      "totalQuantity": 547
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}

@@ -1,0 +1,30 @@
+POST /products/chatProductAi (trò chuyện với AI để gợi ý sản phẩm)
+ request body (nếu là lần đầu gọi đến chatAI thì history để trống còn khi có history từ response trả về thì bỏ vào history cho lần gọi tiếp theo)
+{
+  "textChat": "gợi ý sản phẩm nước uống cho tôi",
+  "history": [
+  
+  ]
+}
+
+	
+Response body
+{
+  "data": {
+    "textChat": "gợi ý sản phẩm nước uống cho tôi",
+    "history": [
+      {
+        "role": "user",
+        "content": "gợi ý sản phẩm nước uống cho tôi"
+      },
+      {
+        "role": "assistant",
+        "content": "Chào bạn, đây là một số gợi ý nước uống phù hợp:\n\n*   **Sữa tươi (hộp)**: Giá 60.000 VNĐ. Thức uống bổ dưỡng hàng ngày cho mọi lứa tuổi.\n*   **Cà phê đóng chai chuẩn vị (chai)**: Giá 100.000 VNĐ. Tiện lợi, đậm đà, phù hợp cho người bận rộn.\n*   **Cà phê Arabica (chai)**: Giá 129.000 VNĐ. Hương vị cà phê truyền thống, thơm ngon.\n*   **Bia Tiger lon 250ml (lon)**: Giá 13.500 VNĐ. Thức uống giải khát dành cho người lớn.\n*   **Nước ngọt Coca Cola Zero 320ml (lon)**: Giá 10.003 VNĐ. Giải khát sảng khoái, không đường.\n*   **Cà phê chồn (chai)**: Giá 600.000 VNĐ. Lựa chọn cao cấp cho những ai yêu thích hương vị đặc biệt.\n\n**Ngân sách ước tính:** Từ khoảng 10.000 VNĐ đến 600.000 VNĐ tùy sản phẩm bạn chọn."
+      }
+    ],
+    "model": "gemini-2.5-flash",
+    "suggestion": "Chào bạn, đây là một số gợi ý nước uống phù hợp:\n\n*   **Sữa tươi (hộp)**: Giá 60.000 VNĐ. Thức uống bổ dưỡng hàng ngày cho mọi lứa tuổi.\n*   **Cà phê đóng chai chuẩn vị (chai)**: Giá 100.000 VNĐ. Tiện lợi, đậm đà, phù hợp cho người bận rộn.\n*   **Cà phê Arabica (chai)**: Giá 129.000 VNĐ. Hương vị cà phê truyền thống, thơm ngon.\n*   **Bia Tiger lon 250ml (lon)**: Giá 13.500 VNĐ. Thức uống giải khát dành cho người lớn.\n*   **Nước ngọt Coca Cola Zero 320ml (lon)**: Giá 10.003 VNĐ. Giải khát sảng khoái, không đường.\n*   **Cà phê chồn (chai)**: Giá 600.000 VNĐ. Lựa chọn cao cấp cho những ai yêu thích hương vị đặc biệt.\n\n**Ngân sách ước tính:** Từ khoảng 10.000 VNĐ đến 600.000 VNĐ tùy sản phẩm bạn chọn."
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}

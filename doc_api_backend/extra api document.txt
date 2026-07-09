@@ -1,0 +1,346 @@
+GET /staff-branchs/FilterPagination
+
+ /staff-branchs/FilterPagination?page=1&limit=10&fullName=&email=&branchName=&branchId&role=&isActive=
+
+ page (required)(number)(query) : 1
+ limit (required) (number) (query): 10
+ fullName (string) (query): fullname
+ userName (string) (quert) : username
+ email (string) (query): email
+ branchName (string) (query): branch name
+ branchId (number) (query): 1
+ role (string) (query): role (staff | manager)
+ isActive (string) (query): (y | n)
+ 
+ response : 
+  {
+  "data": {
+    "staffBranchs": [
+      {
+        "staffBranchId": 1,
+        "role": "staff",
+        "userName" : "abc",
+        "password" : "123456",
+        "isActive": "y",
+        "createDate": "2026-04-15T08:02:24.000Z",
+        "updateDate": "2026-04-15T15:03:56.000Z",
+        "user": {
+          "userId": 1,
+          "fullName": "Huỳnh Bá Hưng",
+          "passWord": "$2b$10$cy5hVDxNUFrqQz12JCjKVelF7oE7Fkf8UxELZOGdeMkFqC7qZgTk2",
+          "email": "example@gmail.com",
+          "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775054247911_jwonp1_ironman.jpg",
+          "phoneNumber": "0898171650",
+          "address": "123 Đường ABC, Quận 1",
+          "birthDay": "1998-12-30T00:00:00.000Z",
+          "gender": "other",
+          "isActive": "n",
+          "createDate": "2026-04-01T07:37:32.000Z",
+          "updateDate": null,
+          "role": "staff"
+        },
+        "branch": {
+          "branchId": 60001,
+          "name": "Chi Nhánh Ngũ Hành Sơn",
+          "phone": "0898171650",
+          "email": "huynhhungprotk01@gmail.com",
+          "city": "Thành phố Đà Nẵng",
+          "ward": "Phường Phường Hoà Hải",
+          "district": "Quận Ngũ Hành Sơn",
+          "street": "Lê Văn Hiến",
+          "openTime": "08:00",
+          "closeTime": "21:00",
+          "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776140640331_x8x08h_branch3.jpg",
+          "isActive": "y"
+        }
+      }
+    ],
+    "countStaffBranchs": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+==============================================
+
+POST /staff-branchs (tạo mới staff-branch)
+
+  {
+  "userId": 1,
+  "branchId": 1,
+  "userName" : "abc",
+  "password" : "123456",
+  "role": "staff",
+  "isActive": "y"
+}
+
+ response: 
+{
+  "data": {
+    "staffBranchId": 30001,
+    "userName" : "abc",
+    "password" : "123456",
+    "role": "staff",
+    "isActive": "y",
+    "createDate": "2026-04-15T18:44:34.000Z",
+    "updateDate": null,
+    "user": {
+      "userId": 1,
+      "fullName": "Huỳnh Bá Hưng",
+      "passWord": "$2b$10$cy5hVDxNUFrqQz12JCjKVelF7oE7Fkf8UxELZOGdeMkFqC7qZgTk2",
+      "email": "example@gmail.com",
+      "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775054247911_jwonp1_ironman.jpg",
+      "phoneNumber": "0898171650",
+      "address": "123 Đường ABC, Quận 1",
+      "birthDay": "1998-12-30T00:00:00.000Z",
+      "gender": "other",
+      "isActive": "n",
+      "createDate": "2026-04-01T07:37:32.000Z",
+      "updateDate": null,
+      "role": "staff"
+    },
+    "branch": {
+      "branchId": 1,
+      "name": "Chi nhánh Quận 1",
+      "phone": "123456789",
+      "email": "",
+      "city": "TP.HCM",
+      "ward": "Phường Bến Nghé",
+      "district": "Quận 1",
+      "street": "123 Lê Lợi",
+      "openTime": "08:00",
+      "closeTime": "22:00",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+      "isActive": "y"
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+} 
+
+
+==================================================
+
+
+DELETE /staff-branchs/{id}  Requires: `Authorization: Bearer <token>`
+
+ id (required) string (path): 1
+
+ response : 
+
+ {
+  "data": null,
+  "message": "server was successful",
+  "statusCode": 200
+} 
+
+
+
+=================================================
+
+GET /staff-branchs (get all staffbranch)
+	
+ response : 
+ {
+  "data": [
+    {
+      "staffBranchId": 30001,
+      "userName" : "abc",
+       "password" : "123456",
+      "role": "staff",
+      "isActive": "y",
+      "createDate": "2026-04-15T18:44:34.000Z",
+      "updateDate": null,
+      "user": {
+        "userId": 1,
+        "fullName": "Huỳnh Bá Hưng",
+        "passWord": "$2b$10$cy5hVDxNUFrqQz12JCjKVelF7oE7Fkf8UxELZOGdeMkFqC7qZgTk2",
+        "email": "example@gmail.com",
+        "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775054247911_jwonp1_ironman.jpg",
+        "phoneNumber": "0898171650",
+        "address": "123 Đường ABC, Quận 1",
+        "birthDay": "1998-12-30T00:00:00.000Z",
+        "gender": "other",
+        "isActive": "n",
+        "createDate": "2026-04-01T07:37:32.000Z",
+        "updateDate": null,
+        "role": "staff"
+      },
+      "branch": {
+        "branchId": 1,
+        "name": "Chi nhánh Quận 1",
+        "phone": "123456789",
+        "email": "",
+        "city": "TP.HCM",
+        "ward": "Phường Bến Nghé",
+        "district": "Quận 1",
+        "street": "123 Lê Lợi",
+        "openTime": "08:00",
+        "closeTime": "22:00",
+        "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+        "isActive": "y"
+      }
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+} 
+==================================================================
+
+GET /staff-branchs/GetAllPagination (lấy all danh sách staff-branch có phân trang)
+
+ limit (required) (number) : 10
+ page (required) (number) : 1
+
+ response :
+ {
+  "data": {
+    "staffBranchs": [
+      {
+        "staffBranchId": 30001,
+	"userName" : "abc",
+        "password" : "123456",
+        "role": "staff",
+        "isActive": "y",
+        "createDate": "2026-04-15T18:44:34.000Z",
+        "updateDate": null,
+        "user": {
+          "userId": 1,
+          "fullName": "Huỳnh Bá Hưng",
+          "passWord": "$2b$10$cy5hVDxNUFrqQz12JCjKVelF7oE7Fkf8UxELZOGdeMkFqC7qZgTk2",
+          "email": "example@gmail.com",
+          "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775054247911_jwonp1_ironman.jpg",
+          "phoneNumber": "0898171650",
+          "address": "123 Đường ABC, Quận 1",
+          "birthDay": "1998-12-30T00:00:00.000Z",
+          "gender": "other",
+          "isActive": "n",
+          "createDate": "2026-04-01T07:37:32.000Z",
+          "updateDate": null,
+          "role": "staff"
+        },
+        "branch": {
+          "branchId": 1,
+          "name": "Chi nhánh Quận 1",
+          "phone": "123456789",
+          "email": "",
+          "city": "TP.HCM",
+          "ward": "Phường Bến Nghé",
+          "district": "Quận 1",
+          "street": "123 Lê Lợi",
+          "openTime": "08:00",
+          "closeTime": "22:00",
+          "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+          "isActive": "y"
+        }
+      }
+    ],
+    "countStaffBranchs": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+} 
+
+================================================================================
+
+GET /staff-branchs/{id}
+
+ id (required) (string) : staffBranch ID
+
+ response : 
+ {
+  "data": {
+    "staffBranchId": 30001,
+    "userName" : "abc",
+    "password" : "123456",
+    "role": "staff",
+    "isActive": "y",
+    "createDate": "2026-04-15T18:44:34.000Z",
+    "updateDate": null,
+    "user": {
+      "userId": 1,
+      "fullName": "Huỳnh Bá Hưng",
+      "passWord": "$2b$10$cy5hVDxNUFrqQz12JCjKVelF7oE7Fkf8UxELZOGdeMkFqC7qZgTk2",
+      "email": "example@gmail.com",
+      "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775054247911_jwonp1_ironman.jpg",
+      "phoneNumber": "0898171650",
+      "address": "123 Đường ABC, Quận 1",
+      "birthDay": "1998-12-30T00:00:00.000Z",
+      "gender": "other",
+      "isActive": "n",
+      "createDate": "2026-04-01T07:37:32.000Z",
+      "updateDate": null,
+      "role": "staff"
+    },
+    "branch": {
+      "branchId": 1,
+      "name": "Chi nhánh Quận 1",
+      "phone": "123456789",
+      "email": "",
+      "city": "TP.HCM",
+      "ward": "Phường Bến Nghé",
+      "district": "Quận 1",
+      "street": "123 Lê Lợi",
+      "openTime": "08:00",
+      "closeTime": "22:00",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+      "isActive": "y"
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+==============================================================
+
+PATCH /staff-branchs/update/{id} Requires: `Authorization: Bearer <token>`
+
+ id (required) (string) : id branch 
+
+ {}
+
+  response : 
+ {
+  "data": {
+    "staffBranchId": 30001,
+    "userName" : "abc",
+    "password" : "123456",
+    "role": "staff",
+    "isActive": "y",
+    "createDate": "2026-04-15T18:44:34.000Z",
+    "updateDate": null,
+    "user": {
+      "userId": 1,
+      "fullName": "Huỳnh Bá Hưng",
+      "passWord": "$2b$10$cy5hVDxNUFrqQz12JCjKVelF7oE7Fkf8UxELZOGdeMkFqC7qZgTk2",
+      "email": "example@gmail.com",
+      "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775054247911_jwonp1_ironman.jpg",
+      "phoneNumber": "0898171650",
+      "address": "123 Đường ABC, Quận 1",
+      "birthDay": "1998-12-30T00:00:00.000Z",
+      "gender": "other",
+      "isActive": "n",
+      "createDate": "2026-04-01T07:37:32.000Z",
+      "updateDate": null,
+      "role": "staff"
+    },
+    "branch": {
+      "branchId": 1,
+      "name": "Chi nhánh Quận 1",
+      "phone": "123456789",
+      "email": "",
+      "city": "TP.HCM",
+      "ward": "Phường Bến Nghé",
+      "district": "Quận 1",
+      "street": "123 Lê Lợi",
+      "openTime": "08:00",
+      "closeTime": "22:00",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775100138032_ambrj3_1.jpg",
+      "isActive": "y"
+    }
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+

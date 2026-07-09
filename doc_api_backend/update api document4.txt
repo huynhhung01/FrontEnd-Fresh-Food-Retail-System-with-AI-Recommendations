@@ -1,0 +1,107 @@
+GET /batch-products/getBatchProductsForTransferStock (lấy danh sách sản phẩm có thể dùng để chuyển kho)
+
+branchId (required)(number)(query) : branchId của branch chuyển hàng
+productId (required)(number)(query) : 
+
+	
+Response body
+{
+  "data": [
+    {
+      "batchId": 60001,
+      "importPrice": "40000.00",
+      "sellPrice": "60000.00",
+      "amount": 171,
+      "remain": 168,
+      "manufactureDate": "2026-04-14",
+      "expirationDate": "2026-06-18",
+      "importDate": "2026-04-14T20:19:24.000Z",
+      "updateDate": "2026-05-05T03:04:22.000Z",
+      "product": {
+        "productId": 60001,
+        "name": "Sửa tươi",
+        "description": "Sản phẩm sửa tươi",
+        "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775980738726_gxp3c8_milk1.jpg",
+        "title": "Best Seller sửa tươi",
+        "blogProduct": "Thông tin chi tiết...",
+        "price": "60000.00",
+        "baseUnit": "hộp",
+        "reviewCount": 0,
+        "starAvg": "0.00",
+        "status": "y",
+        "createDate": "2026-04-12T00:52:43.000Z",
+        "updateDate": "2026-05-08T10:54:17.000Z"
+      },
+      "branch": {
+        "branchId": 60001,
+        "name": "Chi Nhánh Ngũ Hành Sơn",
+        "phone": "0898171650",
+        "email": "huynhhungprotk01@gmail.com",
+        "city": "Thành phố Đà Nẵng",
+        "ward": "Phường Phường Hoà Hải",
+        "district": "Quận Ngũ Hành Sơn",
+        "street": "Lê Văn Hiến",
+        "openTime": "08:00",
+        "closeTime": "21:00",
+        "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776140640331_x8x08h_branch3.jpg",
+        "isActive": "y"
+      },
+      "supplier": {
+        "supplierId": 90001,
+        "name": "Công ty sữa tươi ABC",
+        "phone": "0898171650",
+        "email": "supplier01@gmail.com",
+        "address": "Sơn thủy 1, ngũ hành sơn , đà nẵng"
+      }
+    },
+    {
+      "batchId": 90001,
+      "importPrice": "50000.00",
+      "sellPrice": "60000.00",
+      "amount": 92,
+      "remain": 92,
+      "manufactureDate": "2026-05-03",
+      "expirationDate": "2026-07-31",
+      "importDate": "2026-05-05T06:02:00.000Z",
+      "updateDate": "2026-05-06T03:33:48.000Z",
+      "product": {
+        "productId": 60001,
+        "name": "Sửa tươi",
+        "description": "Sản phẩm sửa tươi",
+        "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1775980738726_gxp3c8_milk1.jpg",
+        "title": "Best Seller sửa tươi",
+        "blogProduct": "Thông tin chi tiết...",
+        "price": "60000.00",
+        "baseUnit": "hộp",
+        "reviewCount": 0,
+        "starAvg": "0.00",
+        "status": "y",
+        "createDate": "2026-04-12T00:52:43.000Z",
+        "updateDate": "2026-05-08T10:54:17.000Z"
+      },
+      "branch": {
+        "branchId": 60001,
+        "name": "Chi Nhánh Ngũ Hành Sơn",
+        "phone": "0898171650",
+        "email": "huynhhungprotk01@gmail.com",
+        "city": "Thành phố Đà Nẵng",
+        "ward": "Phường Phường Hoà Hải",
+        "district": "Quận Ngũ Hành Sơn",
+        "street": "Lê Văn Hiến",
+        "openTime": "08:00",
+        "closeTime": "21:00",
+        "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776140640331_x8x08h_branch3.jpg",
+        "isActive": "y"
+      },
+      "supplier": {
+        "supplierId": 90001,
+        "name": "Công ty sữa tươi ABC",
+        "phone": "0898171650",
+        "email": "supplier01@gmail.com",
+        "address": "Sơn thủy 1, ngũ hành sơn , đà nẵng"
+      }
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+} 

@@ -1,0 +1,296 @@
+tôi có sửa lại 1 chút entity product và unit
+
+product của tôi có bổ sung thêm baseUnit và xóa đi unitId còn lại giữ nguyên
+ 
+unit tôi sửa lại 1 chút Unit (unitId, nameConvertUnit, priceUnit, convertValueBaseUnit, productId)
+
+ baseUnit là đơn vị nhỏ nhất của product, 
+ nameConvertUnit là tên Tên đơn vị quy đổi
+ priceUnit là Giá sản phẩm theo đơn vị theo tên đơn vị quy đổi 
+ convertValueBaseUnit là số lượng quy đổi vói baseUnit 
+
+ vd: product(1,..., 6000, "chai"), 1 là Id product, 600 giá của sản phẩm theo baseUnit, "chai" là đơn vị nhỏ nhất của sản phẩm
+     unit (2,"thùng",60000,10,1), 2 là Id của unit, "thùng" là nameConvertUnit, 60000 là priceUnit , 10 là convertValueBaseUnit 
+
+  1 product thì sẽ có nhiều Unit
+
+===========
+ các API product thì vẫn giữ nguyên chỉ bổ sung thêm baseUnit (string) và xóa đi unitId
+===========
+ API module units sau khi thay đổi
+
+ POST /units (tạo mới Unit)
+
+ request body :
+
+ {
+  "nameConvertUnit": "thùng",
+  "priceUnit": 450000,
+  "convertValueBaseUnit": 10,
+  "productId": 120001
+}
+
+Response body
+
+{
+  "data": {
+    "nameConvertUnit": "thùng",
+    "convertValueBaseUnit": "10.00",
+    "priceUnit": "450000.00",
+    "product": {
+      "productId": 120001,
+      "name": "Cà phê đóng chai chuẩn vị",
+      "description": "Tinh hoa cà phê muối xứ Huế trong chai 350ml tiện lợi. Hương vị độc đáo từ cốt cà phê đậm đà, kem muối béo ngậy và sữa đặc ngọt thanh - di sản ẩm thực của Hello Coffee, mang đến trải nghiệm thưởng thức khác biệt chỉ có tại Cố đô.",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776166341097_ifiln3_cafechai3.jpg",
+      "title": "Cà phê đóng chai chuẩn vị",
+      "blogProduct": "Tinh hoa cà phê muối xứ Huế trong chai 350ml tiện lợi. Hương vị độc đáo từ cốt cà phê đậm đà, kem muối béo ngậy và sữa đặc ngọt thanh - di sản ẩm thực của Hello Coffee, mang đến trải nghiệm thưởng thức khác biệt chỉ có tại Cố đô.",
+      "price": "100000.00",
+      "baseUnit": "chai",
+      "reviewCount": 0,
+      "starAvg": "0.00",
+      "status": "y",
+      "createDate": "2026-04-14T04:32:18.000Z",
+      "updateDate": "2026-05-08T10:54:59.000Z",
+      "category": {
+        "CategoryEntityId": 1,
+        "name": "Cà phê",
+        "parentId": null
+      },
+      "units": [
+        {
+          "unitId": 60005,
+          "nameConvertUnit": "lốc",
+          "priceUnit": "350000.00",
+          "convertValueBaseUnit": "4.00"
+        }
+      ],
+      "images": [
+        {
+          "imageId": 150006,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776218801755_lnoune_cafechai4.jpg",
+          "description": "Cà phê đóng chai chuẩn vị",
+          "uploadDate": "2026-04-14T19:06:41.000Z"
+        },
+        {
+          "imageId": 60008,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776166341097_xixwsl_cafechai2.jpg",
+          "description": "Cà phê đóng chai chuẩn vị",
+          "uploadDate": "2026-04-14T04:32:20.000Z"
+        },
+        {
+          "imageId": 60006,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776166341097_mic9vr_cafechai.jpg",
+          "description": "Cà phê đóng chai chuẩn vị",
+          "uploadDate": "2026-04-14T04:32:21.000Z"
+        },
+        {
+          "imageId": 60004,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776166341097_ifiln3_cafechai3.jpg",
+          "description": "Cà phê đóng chai chuẩn vị",
+          "uploadDate": "2026-04-14T04:32:20.000Z"
+        }
+      ]
+    },
+    "unitId": 60007
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+----------------------------
+
+GET /units (lấy tất cả các unit)
+
+	
+Response body
+
+{
+  "data": [
+    {
+      "unitId": 60001,
+      "nameConvertUnit": "lốc",
+      "priceUnit": "387000.00",
+      "convertValueBaseUnit": "4.00"
+    },
+    {
+      "unitId": 60002,
+      "nameConvertUnit": "lốc",
+      "priceUnit": "800000.00",
+      "convertValueBaseUnit": "2.00"
+    },
+    {
+      "unitId": 60003,
+      "nameConvertUnit": "thùng",
+      "priceUnit": "600000.00",
+      "convertValueBaseUnit": "10.00"
+    },
+    {
+      "unitId": 60004,
+      "nameConvertUnit": "thùng",
+      "priceUnit": "500000.00",
+      "convertValueBaseUnit": "4.00"
+    },
+    {
+      "unitId": 60005,
+      "nameConvertUnit": "lốc",
+      "priceUnit": "350000.00",
+      "convertValueBaseUnit": "4.00"
+    },
+    {
+      "unitId": 60006,
+      "nameConvertUnit": "800g",
+      "priceUnit": "10000.00",
+      "convertValueBaseUnit": "2.50"
+    },
+    {
+      "unitId": 60007,
+      "nameConvertUnit": "thùng",
+      "priceUnit": "450000.00",
+      "convertValueBaseUnit": "10.00"
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+-----------------------
+
+
+GET /units/GetAllPagination (lấy tất cả có phân trang)
+
+ limit (required)(number) (query) :
+ page (required)(number) (query) :
+
+	
+Response body
+
+{
+  "data": {
+    "units": [
+      {
+        "unitId": 60007,
+        "nameConvertUnit": "thùng",
+        "priceUnit": "450000.00",
+        "convertValueBaseUnit": "10.00"
+      },
+      {
+        "unitId": 60006,
+        "nameConvertUnit": "800g",
+        "priceUnit": "10000.00",
+        "convertValueBaseUnit": "2.50"
+      },
+      {
+        "unitId": 60005,
+        "nameConvertUnit": "lốc",
+        "priceUnit": "350000.00",
+        "convertValueBaseUnit": "4.00"
+      },
+      {
+        "unitId": 60004,
+        "nameConvertUnit": "thùng",
+        "priceUnit": "500000.00",
+        "convertValueBaseUnit": "4.00"
+      },
+      {
+        "unitId": 60003,
+        "nameConvertUnit": "thùng",
+        "priceUnit": "600000.00",
+        "convertValueBaseUnit": "10.00"
+      },
+      {
+        "unitId": 60002,
+        "nameConvertUnit": "lốc",
+        "priceUnit": "800000.00",
+        "convertValueBaseUnit": "2.00"
+      },
+      {
+        "unitId": 60001,
+        "nameConvertUnit": "lốc",
+        "priceUnit": "387000.00",
+        "convertValueBaseUnit": "4.00"
+      }
+    ],
+    "countUnits": 7
+  },
+  "message": "server was successful",
+  "statusCode": 200
+
+
+----------------
+
+GET /units/FilterPagination (lọc danh sách unit có phân trang)
+
+ productId (number)(query) :
+ limit (required)(number) (query) :
+ page (required)(number) (query) :
+
+ 	
+Response body
+
+{
+  "data": {
+    "units": [
+      {
+        "unitId": 60001,
+        "nameConvertUnit": "lốc",
+        "priceUnit": "387000.00",
+        "convertValueBaseUnit": "4.00"
+      }
+    ],
+    "countUnits": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+------------------
+
+GET /units/{id} (lấy unit theo id unit)
+
+ id (required)(string) : 
+ 
+
+	
+Response body
+
+{
+  "data": {
+    "unitId": 60001,
+    "nameConvertUnit": "lốc",
+    "priceUnit": "387000.00",
+    "convertValueBaseUnit": "4.00"
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+-------------
+
+PATCH /units/update/{id} (update unit)
+ reqquest body
+{
+
+}
+Response body
+
+{
+  "data": {
+    "unitId": 60001,
+    "nameConvertUnit": "lốc",
+    "priceUnit": "387000.00",
+    "convertValueBaseUnit": "4.00"
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+-------------  
+ DELETE /units/{id}
+
+ id (string)(required) :
+ response body :
+{
+  "data": null,
+  "message": "server was successful",
+  "statusCode": 200
+} 

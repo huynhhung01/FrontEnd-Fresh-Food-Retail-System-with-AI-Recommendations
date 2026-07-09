@@ -1,0 +1,254 @@
+POST /comments  (tạo comment cho sản phẩm)
+  nếu là comment reply thì có parentId (Id comment reply)
+{
+  "productId": 120001,
+  "userId": 30002,
+  "content": "cafe này uống có ngon không ạ"
+}
+
+{
+  "productId": 120001,
+  "userId": 30002,
+  "content": "cafe này uống có ngon không ạ",
+  "parentId" : 1
+}
+
+response :
+
+{
+  "data": {
+    "userId": 30002,
+    "productId": 120001,
+    "content": "cafe này uống có ngon không ạ",
+    "parentId": null,
+    "user": {
+      "userId": 30002,
+      "fullName": "Huỳnh Bá Hưng ciusiuto 123",
+      "passWord": "$2b$10$2GlXVQHu7q8Ect49OLslKuAXDwEjNjvX1cjkEsmQf2Nv/XIHTvcLK",
+      "email": "huynhhungprotk01@gmail.com",
+      "avatar": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776417457860_hawtxa_ironman.jpg",
+      "phoneNumber": "0898171650",
+      "address": null,
+      "birthDay": "1998-12-30T00:00:00.000Z",
+      "gender": "male",
+      "isActive": "y",
+      "createDate": "2026-04-07T19:30:09.000Z",
+      "updateDate": null,
+      "role": "customer"
+    },
+    "product": {
+      "productId": 120001,
+      "name": "Cà phê đóng chai chuẩn vị",
+      "description": "Tinh hoa cà phê muối xứ Huế trong chai 350ml tiện lợi. Hương vị độc đáo từ cốt cà phê đậm đà, kem muối béo ngậy và sữa đặc ngọt thanh - di sản ẩm thực của Hello Coffee, mang đến trải nghiệm thưởng thức khác biệt chỉ có tại Cố đô.",
+      "urlImage": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776166341097_ifiln3_cafechai3.jpg",
+      "title": "Cà phê đóng chai chuẩn vị",
+      "blogProduct": "Tinh hoa cà phê muối xứ Huế trong chai 350ml tiện lợi. Hương vị độc đáo từ cốt cà phê đậm đà, kem muối béo ngậy và sữa đặc ngọt thanh - di sản ẩm thực của Hello Coffee, mang đến trải nghiệm thưởng thức khác biệt chỉ có tại Cố đô.",
+      "price": "100000.00",
+      "reviewCount": 0,
+      "starAvg": "0.00",
+      "status": "y",
+      "createDate": "2026-04-14T04:32:18.000Z",
+      "updateDate": "2026-04-15T02:06:43.000Z",
+      "category": {
+        "CategoryEntityId": 1,
+        "name": "Cà phê",
+        "parentId": null
+      },
+      "unit": {
+        "unitId": 30002,
+        "name": "chai 350ml"
+      },
+      "images": [
+        {
+          "imageId": 150006,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776218801755_lnoune_cafechai4.jpg",
+          "description": "Cà phê đóng chai chuẩn vị",
+          "uploadDate": "2026-04-14T19:06:41.000Z"
+        },
+        {
+          "imageId": 60008,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776166341097_xixwsl_cafechai2.jpg",
+          "description": "Cà phê đóng chai chuẩn vị",
+          "uploadDate": "2026-04-14T04:32:20.000Z"
+        },
+        {
+          "imageId": 60006,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776166341097_mic9vr_cafechai.jpg",
+          "description": "Cà phê đóng chai chuẩn vị",
+          "uploadDate": "2026-04-14T04:32:21.000Z"
+        },
+        {
+          "imageId": 60004,
+          "imageURL": "https://pxipqyrbxxkdlvfwcdic.supabase.co/storage/v1/object/public/datn/1776166341097_ifiln3_cafechai3.jpg",
+          "description": "Cà phê đóng chai chuẩn vị",
+          "uploadDate": "2026-04-14T04:32:20.000Z"
+        }
+      ]
+    },
+    "commentId": 1,
+    "createdAt": "2026-04-22T00:44:47.000Z",
+    "updateAt": "2026-04-22T00:44:47.000Z"
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+===============================================================================
+
+
+GET /comments (lấy tất cả các comment)
+
+ response :
+
+{
+  "data": [
+    {
+      "commentId": 1,
+      "userId": 30002,
+      "productId": 120001,
+      "content": "cafe này uống có ngon không ạ",
+      "parentId": null,
+      "createdAt": "2026-04-22T00:44:47.000Z",
+      "updateAt": "2026-04-22T00:44:47.000Z"
+    }
+  ],
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+==================================================================================
+
+
+GET /comments/GetAllPagination (lấy tất cả các comment có phân trang)
+
+ limit (number) (query) (require) : 10
+ page (number) (query) (require) : 1
+
+
+response :
+
+{
+  "data": {
+    "comments": [
+      {
+        "commentId": 1,
+        "userId": 30002,
+        "productId": 120001,
+        "content": "cafe này uống có ngon không ạ",
+        "parentId": null,
+        "createdAt": "2026-04-22T00:44:47.000Z",
+        "updateAt": "2026-04-22T00:44:47.000Z"
+      }
+    ],
+    "countComments": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+
+=======================================================================================
+
+
+
+GET /comments/FilterPagination (lọc danh sách comment có phân trang)
+
+ limit (number) (query) (require) : 10
+ page (number) (query) (require) : 1
+ userId (number) (query) : 
+ parentId (number) (query) :
+ productId (number) (query) :
+
+
+response :
+
+{
+  "data": {
+    "carts": [
+      {
+        "commentId": 1,
+        "userId": 30002,
+        "productId": 120001,
+        "content": "cafe này uống có ngon không ạ",
+        "parentId": null,
+        "createdAt": "2026-04-22T00:44:47.000Z",
+        "updateAt": "2026-04-22T00:44:47.000Z"
+      }
+    ],
+    "countCarts": 1
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+==================================================================================
+
+
+GET /comments/{id} (lấy comment theo Id)
+
+ id (string) (query) :
+
+
+response :
+
+{
+  "data": {
+    "commentId": 1,
+    "userId": 30002,
+    "productId": 120001,
+    "content": "cafe này uống có ngon không ạ",
+    "parentId": null,
+    "createdAt": "2026-04-22T00:44:47.000Z",
+    "updateAt": "2026-04-22T00:44:47.000Z"
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+================================================================================
+
+
+PATCH /comments/{id} (update content comment )
+ 
+ id (string)(require) : 1 
+ {
+  "content": "cafe này uống có ngon và thơm không ạ"
+}
+
+
+response :
+
+{
+  "data": {
+    "commentId": 1,
+    "userId": 30002,
+    "productId": 120001,
+    "content": "Tour rất tuyệt vời, hướng dẫn viên nhiệt tình",
+    "parentId": null,
+    "createdAt": "2026-04-22T00:44:47.000Z",
+    "updateAt": "2026-04-22T01:07:41.000Z"
+  },
+  "message": "server was successful",
+  "statusCode": 200
+}
+
+
+
+=======================================================================================
+
+
+DELETE /comments/{id} (delete comment)
+
+ id (string)(required) : 2
+
+ response :
+
+ {
+  "data": null,
+  "message": "server was successful",
+  "statusCode": 200
+}
